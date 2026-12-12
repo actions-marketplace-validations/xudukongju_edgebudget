@@ -1,0 +1,61 @@
+{
+  "name": "edgebudget",
+  "version": "0.1.0",
+  "description": "Zero-dependency Cloudflare Workers, OpenNext, and Vite bundle-size (level-9 gzip), nodejs_compat polyfill, V8 cold-start .cpuprofile, and edge-trap budget gate (CLI + GitHub Action + offline SVG treemap).",
+  "type": "module",
+  "license": "MIT",
+  "author": "xudukongju",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xudukongju/edgebudget.git"
+  },
+  "homepage": "https://github.com/xudukongju/edgebudget#readme",
+  "bugs": {
+    "url": "https://github.com/xudukongju/edgebudget/issues"
+  },
+  "keywords": [
+    "cloudflare",
+    "cloudflare-workers",
+    "wrangler",
+    "opennext",
+    "bundle-size",
+    "bundle-analyzer",
+    "gzip",
+    "cpuprofile",
+    "cold-start",
+    "edge-computing",
+    "github-action",
+    "treemap",
+    "cli"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "edgebudget": "./bin/edgebudget.mjs"
+  },
+  "exports": {
+    ".": "./src/analyzer.mjs",
+    "./config": "./src/config.mjs",
+    "./bundle-analyzer": "./src/bundle-analyzer.mjs",
+    "./startup-profile": "./src/startup-profile.mjs",
+    "./edge-traps": "./src/edge-traps.mjs",
+    "./diff": "./src/diff.mjs",
+    "./demo-data": "./src/demo-data.mjs",
+    "./render-terminal": "./src/render-terminal.mjs",
+    "./render-markdown": "./src/render-markdown.mjs",
+    "./render-html": "./src/render-html.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "action.yml",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "demo": "node ./bin/edgebudget.mjs demo",
+    "smoke": "node -e \"import { execFileSync } from 'node:child_process'; execFileSync(process.execPath, ['./bin/edgebudget.mjs', '--version'], { stdio: 'inherit' }); execFileSync(process.execPath, ['./bin/edgebudget.mjs', '--help'], { stdio: 'inherit' }); const out = execFileSync(process.execPath, ['./bin/edgebudget.mjs', 'demo', '--json'], { encoding: 'utf8' }); const rep = JSON.parse(out); if (rep.summary?.status !== 'fail') process.exit(1); console.log('smoke ok:', rep.project.name, rep.summary.status);\""
+  }
+}

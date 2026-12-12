@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node-version: [20, 22, 24]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Run unit & integration tests
+        run: npm test
+
+      - name: CLI demo & diff smoke checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          node ./bin/edgebudget.mjs --version
+          node ./bin/edgebudget.mjs --help
+          node ./bin/edgebudget.mjs demo
+          node ./bin/edgebudget.mjs demo --json --json-out ./ci-demo.json > /dev/null
+          node ./bin/edgebudget.mjs demo --markdown > /dev/null
+          node ./bin/edgebudget.mjs demo --html ./ci-report.html
+          node ./bin/edgebudget.mjs diff ./ci-demo.json ./ci-demo.json --format markdown > /dev/null
+          test -s ./ci-report.html
+          rm -f ./ci-demo.json ./ci-report.html
