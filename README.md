@@ -33,7 +33,7 @@ npx edgebudget demo --html ./edgebudget-report.html
 Sample terminal output:
 
 ```text
-edgebudget v0.1.0  acme-storefront  [FAIL]
+edgebudget v0.1.1  acme-storefront  [FAIL]
   Framework: opennext | Plan: Cloudflare Workers Free (3.00 MiB) | Mode: demo-metafile
 
   Gzipped Bundle : 3.42 MiB (level-9 gzip, raw 11.02 MiB)
@@ -125,7 +125,7 @@ jobs:
 
       - name: Run edgebudget
         id: budget
-        uses: xudukongju/edgebudget@v0.1.0
+        uses: xudukongju/edgebudget@v0.1.1
         with:
           plan: free
           metafile: .edge-out/metafile.json

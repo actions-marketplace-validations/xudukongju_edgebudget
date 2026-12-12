@@ -16,7 +16,7 @@ import { scanEdgeTraps } from "./edge-traps.mjs";
 import { formatBytes, formatMs, round } from "./format.mjs";
 import { analyzeCpuProfile } from "./startup-profile.mjs";
 
-export const TOOL_VERSION = "0.1.0";
+export const TOOL_VERSION = "0.1.1";
 export const SCHEMA_VERSION = "1.0.0";
 
 /**

@@ -1,8 +1,8 @@
-name: "edgebudget — Cloudflare Workers Bundle & Cold-Start Budget Gate"
-description: "Enforce Cloudflare Workers Free (3 MiB) / Paid (10 MiB) level-9 gzip limits, attribute nodejs_compat bloat, profile .cpuprofile cold starts, and catch static edge traps."
+name: "edgebudget — Cloudflare Workers Budget Gate"
+description: "Enforce Cloudflare Workers 3/10 MiB gzip caps, attribute nodejs_compat bloat, profile cold starts, and catch edge traps."
 author: "xudukongju"
 branding:
-  icon: "gauge"
+  icon: "bar-chart-2"
   color: "orange"
 
 inputs:

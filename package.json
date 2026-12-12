@@ -1,6 +1,6 @@
 {
   "name": "edgebudget",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-dependency Cloudflare Workers, OpenNext, and Vite bundle-size (level-9 gzip), nodejs_compat polyfill, V8 cold-start .cpuprofile, and edge-trap budget gate (CLI + GitHub Action + offline SVG treemap).",
   "type": "module",
   "license": "MIT",
@@ -32,7 +32,7 @@
     "node": ">=20.0.0"
   },
   "bin": {
-    "edgebudget": "./bin/edgebudget.mjs"
+    "edgebudget": "bin/edgebudget.mjs"
   },
   "exports": {
     ".": "./src/analyzer.mjs",
